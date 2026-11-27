@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #07080a;
+  --color-graphite: #101216;
+  --color-gunmetal: #181b22;
+  --color-alabaster: #f2f4f7;
+  --color-silver: #a3aab5;
+  --color-titanium: #646b78;
+  --color-hairline: #222630;
+  --color-caliper: #d92525;
+  --color-caliper-hover: #b81d1d;
+}
+
+@layer base {
+  html {
+    background-color: #07080a;
+    color: #f2f4f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #07080a;
+    color: #f2f4f7;
+    overflow-x: hidden;
+  }
+
+  /* Precision Focus Ring */
+  :focus-visible {
+    outline: 1.5px solid #d92525;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom Scrollbar — Restrained Dark Studio */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222630;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a404f;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle Architectural Engineering Grid */
+.studio-grid-bg {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Optical Film Grain */
+.studio-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Performance-Conscious GPU Transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subtleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-reveal {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade {
+  animation: subtleFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.image-zoom-smooth {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-reveal,
+  .animate-fade,
+  .image-zoom-smooth {
+    animation: none !important;
+    transition: none !important;
+  }
+}
